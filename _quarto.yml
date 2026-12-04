@@ -6,4 +6,4 @@ project:
 # The `light:` part below is because there's currently no dark mode version of this. 
 # A plain `brand: <path>` makes Quarto also build an unused dark copy of the HTML's styles, which doubled the rendered HTML's size.
 brand:
-  light: _extensions/odx/_brand.yml
+  light: _extensions/OK-Data-Exchange/odx/_brand.yml  # Quarto puts the extension in a folder named after its GitHub owner

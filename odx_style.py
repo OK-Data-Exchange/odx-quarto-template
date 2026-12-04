@@ -4,9 +4,9 @@ The template works without these (any language gets the brand's layout, fonts an
 making great_tables tables and matplotlib charts match. Everything is read from _brand.yml, so a brand change there
 carries through here too.
 
-In a report (rendered from the folder with _quarto.yml and _extensions/):
+Keep this file next to the report, and import it there:
 
-    from _extensions.odx.odx_style import COLORS, PALETTE, odx_table, use_odx_matplotlib
+    from odx_style import COLORS, PALETTE, odx_table, use_odx_matplotlib
 
     use_odx_matplotlib()                      # do this once, in the setup chunk, to apply to all charts
     odx_table(GT(df).tab_header("Title"))     # use this to create a great_tables style table
@@ -16,8 +16,9 @@ from pathlib import Path
 
 import yaml
 
-HERE = Path(__file__).parent
-BRAND = yaml.safe_load((HERE / "_brand.yml").read_text())
+# The extension's folder, where Quarto installs the brand and its fonts
+EXTENSION = Path(__file__).parent / "_extensions" / "OK-Data-Exchange" / "odx"
+BRAND = yaml.safe_load((EXTENSION / "_brand.yml").read_text())
 
 # The brand's palette by name, e.g. COLORS["plum"] (see _brand.yml for what each is for)
 COLORS = BRAND["color"]["palette"]
@@ -76,7 +77,7 @@ def use_odx_matplotlib():
     from matplotlib import font_manager
 
     # Use Inter from the template's own font files, so charts don't depend on it being installed on the computer
-    for font_file in sorted((HERE / "fonts").glob("*.ttf")):
+    for font_file in sorted((EXTENSION / "fonts").glob("*.ttf")):
         font_manager.fontManager.addfont(str(font_file))
 
     mpl.rcParams.update({

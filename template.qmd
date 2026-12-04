@@ -29,7 +29,7 @@ from IPython.display import Markdown
 
 # Optional: the template's Python helpers, for great_tables tables and matplotlib charts styled in our brand. 
 # Everything else (layout, fonts, plain tables) works in any language without them, so you can drop this if you don't need it.
-from _extensions.odx.odx_style import COLORS, odx_table, use_odx_matplotlib
+from odx_style import COLORS, odx_table, use_odx_matplotlib
 
 use_odx_matplotlib()
 

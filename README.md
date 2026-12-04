@@ -19,15 +19,19 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt   # If you're using Python. You can also just add these packages to your analysis project's environment
 ```
 
-That gives you `_quarto.yml`, `_extensions/odx/`, the example report (named after the folder), `images/` and
-`requirements.txt`. Keep the report's `.qmd` in the same folder as `_quarto.yml` and `_extensions/`, because `_quarto.yml` is
-what applies the brand styling, and don't start its file name with `_` (Quarto leaves those files out of the project).
+That gives you `_quarto.yml`, `_extensions/OK-Data-Exchange/odx/`, the example report (named after the folder), `odx_style.py`,
+`images/` and `requirements.txt`. 
+
+* Keep the report's `.qmd` in the same folder as `_quarto.yml` and `_extensions/`, because `_quarto.yml` is
+what applies the brand styling. 
+  * Also, don't start its file name with `_` (Quarto leaves those files out of the project).
+* Make sure you type `OK-Data-Exchange` exactly as shown, because Quarto names the `_extensions/OK-Data-Exchange/` folder after it.
 
 To add the template to a folder that already has a report, run `quarto add OK-Data-Exchange/odx-quarto-template`, copy
-[`_quarto.yml`](_quarto.yml) in, and set the report's formats to `odx-typst` / `odx-html`.
+[`_quarto.yml`](_quarto.yml) (and [`odx_style.py`](odx_style.py), if you want the Python helpers) in, and set the report's formats to `odx-typst` / `odx-html`.
 
 To pick up later changes to the template, run `quarto update extension OK-Data-Exchange/odx-quarto-template` in the
-report's folder.
+report's folder. That updates everything in `_extensions/`. `odx_style.py` won't get updated by this, so you'll have to replace that by hand if it changes.
 
 ## Set up the front matter
 
@@ -61,10 +65,10 @@ You can add a thin pink border around any images via the `.odx-border` class (e.
 ## Optional: Python helpers
 
 The layout, fonts and plain-table styling work in any language (Python, R, plain markdown). These helpers make
-`great_tables` tables and `matplotlib` charts match the brand too:
+`great_tables` tables and `matplotlib` charts match the brand too. They're in `odx_style.py`, which needs to be in the same folder as the report:
 
 ```python
-from _extensions.odx.odx_style import COLORS, PALETTE, odx_table, use_odx_matplotlib
+from odx_style import COLORS, PALETTE, odx_table, use_odx_matplotlib
 
 use_odx_matplotlib()                    # brand colors + Inter for every matplotlib chart after this
 odx_table(GT(df).tab_header("Title"))   # great_tables in the brand, set up to look identical in PDF and HTML formats

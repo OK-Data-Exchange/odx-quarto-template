@@ -1,0 +1,96 @@
+# Oklahoma Data Exchange brand (https://posit-dev.github.io/brand-yml/)
+#
+# Colors and fonts follow ODX's Visual Identity Guidelines. The logo is the full-color horizontal lockup SVG from the
+# official logo package (Screen/Horizontal Lockup/svg).
+
+meta:
+  name:
+    full: Oklahoma Data Exchange
+    short: ODX
+  link:
+    home: https://www.okdataexchange.org/
+
+logo:
+  images:
+    horizontal:
+      path: logos/odx-horizontal.svg
+      alt: Oklahoma Data Exchange logo
+  medium: horizontal
+  large: horizontal
+
+# The brand colors get defined here and only here: the HTML, the PDF and the Python helpers (odx_style.py) all read them from here.
+color:
+  palette:
+    # Primary colors
+    pink: "#ed4593"        # accents, rules, the main focus of a chart, etc.
+    plum: "#52323e"        # headings, links, table headers
+    pinkgray: "#e4dee0"    # table stripes, callout backgrounds
+    black: "#000000"       # body text
+    white: "#ffffff"
+    # Support colors: mainly for extra chart series
+    blue: "#50c6e5"
+    green: "#9dcb45"
+    yellow: "#eaca45"
+  foreground: black
+  background: white
+  primary: plum     # also the color of "note" callouts
+  # The rest color the other callout types in the PDF (the HTML's are set under `defaults` at the end of this file).
+  # There's deliberately no "secondary": the HTML uses it for gray secondary text, which would make that text pink
+  success: green    # for "tip" callouts
+  warning: yellow   # for "warning" callouts
+  danger: pink      # for "important" callouts
+
+typography:
+  # Fonts: Inter (the brand guidelines' header and body font) and JetBrains Mono (instead of Code Saver,
+  # since that's an Adobe font we can't redistribute). Bundled here so the rendering doesn't need the internet. 
+  # (also loading them from Google Fonts instead made the HTML ~16 MB.) 
+  # Both are under the SIL Open Font License (fonts/OFL-*.txt) also, which allows this.
+  # The same .ttf files serve the HTML (Quarto embeds them), the PDF (Quarto points Typst at this folder) and the
+  # matplotlib charts (odx_style.py).
+  fonts:
+    - family: Inter
+      source: file
+      files:
+        - path: fonts/Inter-Regular.ttf
+          weight: 400
+          style: normal
+        - path: fonts/Inter-Italic.ttf
+          weight: 400
+          style: italic
+        - path: fonts/Inter-SemiBold.ttf
+          weight: 600
+          style: normal
+        - path: fonts/Inter-Bold.ttf
+          weight: 700
+          style: normal
+    - family: JetBrains Mono
+      source: file
+      files:
+        - path: fonts/JetBrainsMono-Regular.ttf
+          weight: 400
+          style: normal
+        - path: fonts/JetBrainsMono-SemiBold.ttf
+          weight: 600
+          style: normal
+  base:
+    family: Inter
+    weight: 400
+    line-height: 1.5
+  headings:
+    family: Inter
+    weight: 700
+    color: plum
+  # The "support" font: code, plus the small labels around the page (the PDF's header and footer, the Confidential badge)
+  monospace: JetBrains Mono
+  link:
+    color: plum
+    decoration: underline
+
+# Bootstrap variables for the HTML that need the brand's colors (Quarto compiles these alongside the palette, so they
+# can use it). The PDF gets the same callout colors from the theme colors above
+defaults:
+  bootstrap:
+    defaults:
+      callout-color-note: $brand-plum
+      callout-color-important: $brand-pink
+      table-striped-bg: rgba($brand-pinkgray, 0.45)  # striped table rows (the same color as the PDF's)

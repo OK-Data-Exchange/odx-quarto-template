@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+
+# Quarto
+*_files/
+*.typ
+!_extensions/**/*.typ
+
+# Rendered output
+*.html
+*.pdf
+!_extensions/**/*.html
+
+/.quarto/
+**/*.quarto_ipynb
+
+.claude/*

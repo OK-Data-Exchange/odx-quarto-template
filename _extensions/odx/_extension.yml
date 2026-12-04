@@ -1,0 +1,45 @@
+title: ODX Report
+author: Oklahoma Data Exchange
+version: 0.1.0
+quarto-required: ">=1.8.0"
+# The brand (_brand.yml) is applied by the report's _quarto.yml
+contributes:
+  formats:
+    common:
+      filters:
+        - odx.lua
+        - path: odx-border.lua
+          at: post-render  # after Quarto builds its figures
+      # Defaults to hiding code and showing outputs:
+      execute:
+        echo: false
+        warning: false
+        message: false
+      toc-depth: 2
+      fig-cap-location: top
+      tbl-cap-location: top
+    html:
+      theme: [brand, odx.scss]
+      template-partials: [title-block.html]
+      include-after-body:  # the org name and website at the bottom, like the PDF's footer
+        text: |
+          <footer class="odx-footer">Oklahoma Data Exchange · <a href="https://www.okdataexchange.org/">okdataexchange.org</a></footer>
+      embed-resources: true  # one self-contained .html file you can send as-is
+      toc: true
+      toc-location: left
+      anchor-sections: false
+      link-external-newwindow: true
+      format-links: false  # no "Other formats" link to the PDF, which won't be next to the HTML when it's sent
+      fig-width: 8
+      fig-height: 4.5
+    typst:
+      template-partials: [typst-template.typ, typst-show.typ]
+      papersize: us-letter
+      margin:
+        x: 1in
+        top: 1in
+        bottom: 0.9in
+      fontsize: 10.5pt
+      fig-width: 6.5
+      fig-height: 3.6
+      fig-dpi: 300

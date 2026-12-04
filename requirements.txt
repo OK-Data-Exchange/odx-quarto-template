@@ -1,0 +1,7 @@
+# Python packages the template's example uses (add these to your analysis project's environment)
+jupyter
+pandas
+great_tables
+matplotlib
+tabulate   # for DataFrame.to_markdown()
+pyyaml     # the Python helpers read _brand.yml

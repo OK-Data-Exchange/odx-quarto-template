@@ -1,0 +1,3 @@
+# Left out when someone runs `quarto use template` on this repo
+README.md
+.gitignore

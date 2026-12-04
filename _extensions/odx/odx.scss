@@ -1,0 +1,164 @@
+/*-- scss:defaults --*/
+// (Quarto compiles this section before _brand.yml's, so it can't use the $brand-* colors: anything that needs them is
+// set in _brand.yml's `defaults` instead. The rules below can use them.)
+
+// Gray for secondary text (captions, subtitle, "prepared for"): black lightened, the same gray as the PDF's
+$text-muted: #737373 !default;
+
+$link-weight: inherit !default;  // so a bold link (**[text](url)**) is bold, like the PDF
+$table-striped-order: even !default;  // stripe the 2nd, 4th, ... rows, like great_tables and the PDF
+
+/*-- scss:rules --*/
+
+// Title block: logo and "prepared for" on top, a pink rule, then the title
+.odx-title-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.odx-logo img {
+  height: 64px;
+  width: auto;
+}
+
+.odx-title-aside {
+  text-align: right;
+  font-size: 0.9rem;
+  color: $text-muted;
+}
+
+.odx-prepared-for strong {
+  color: $brand-plum;
+}
+
+.odx-confidential {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid $brand-pink;
+  border-radius: 3px;
+  color: $brand-plum;
+  font-family: $font-family-monospace;  // the brand's support font
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.odx-rule {
+  height: 4px;
+  margin: 1rem 0 1.25rem;
+  background: $brand-pink;
+}
+
+#title-block-header.odx-title-block {
+  margin-bottom: 1.25rem;
+
+  .title {
+    color: $brand-plum;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    color: $text-muted;
+  }
+}
+
+// Author(s) and date: "Your Name · December 4, 2026"
+.odx-byline {
+  margin: 0.75rem 0 0;
+  color: $text-muted;
+  font-size: 0.9rem;
+}
+
+// The summary box (the front matter's `abstract`)
+.odx-summary {
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid $brand-pink;
+  background: rgba($brand-pinkgray, 0.45);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.odx-summary-title {
+  color: $brand-plum;
+  font-weight: 600;
+}
+
+// Section headings: a short pink bar under each top-level one (the same as the PDF)
+h1:not(.title),
+.h1:not(.title) {
+  margin-top: 2.5rem;
+  border-bottom: none;
+  font-size: 1.75rem;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 2.5em;
+    height: 3px;
+    margin-top: 0.4rem;
+    background: $brand-pink;
+  }
+}
+
+h2,
+.h2 {
+  margin-top: 1.75rem;
+  border-bottom: none;
+  font-size: 1.3rem;
+}
+
+// Formatting for plain markdown / pandas tables: a plum header row and Bootstrap's stripes (Quarto only stripes tables
+// from code chunks; this does the ones typed into the .qmd too, like the PDF). great_tables styles its own. Only as wide
+// as their content, and centered, so it matches the PDF version
+.cell-output-display table:not(.gt_table),
+main table.table:not(.gt_table) {
+  @extend .table-striped;
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 0.92rem;
+
+  thead th {
+    background: $brand-plum;
+    color: $white;
+    font-weight: 600;
+    border-bottom: none;
+  }
+}
+
+// great_tables stripes its own rows, so Quarto's stripes would double them
+.gt_table {
+  --bs-table-striped-bg: transparent;
+}
+
+// Figure and table captions: centered over what they caption, like the PDF
+figcaption,
+.figure-caption {
+  color: $text-muted;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+// Optional pink border on an image or figure: add {.odx-border} to an image, or `#| classes: odx-border` to a chunk.
+// (odx-border.lua draws the same border in the PDF)
+.odx-border img,
+img.odx-border {
+  border: 2px solid $brand-pink;
+}
+
+// The footer at the bottom (include-after-body in _extension.yml): the org name and website, styled like the PDF's footer
+.odx-footer {
+  margin-top: 3rem;
+  padding: 0.75rem 0 2rem;
+  border-top: 1px solid $brand-pinkgray;
+  color: $text-muted;
+  font-family: $font-family-monospace;  // the brand's support font
+  font-size: 0.8rem;
+}

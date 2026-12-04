@@ -1,0 +1,38 @@
+<header id="title-block-header" class="quarto-title-block default odx-title-block">
+<div class="odx-title-top">
+$if(odx-logo)$
+<a class="odx-logo" href="https://www.okdataexchange.org/"><img src="$odx-logo$" alt="Oklahoma Data Exchange logo"></a>
+$endif$
+<div class="odx-title-aside">
+$if(confidential)$
+<div class="odx-confidential">$confidential$</div>
+$endif$
+$if(prepared-for)$
+<div class="odx-prepared-for">Prepared for <strong>$prepared-for$</strong></div>
+$endif$
+</div>
+</div>
+<div class="odx-rule"></div>
+<div class="quarto-title">
+$if(title)$
+<h1 class="title">$title$</h1>
+$endif$
+$if(subtitle)$
+<p class="subtitle lead">$subtitle$</p>
+$endif$
+</div>
+$-- Author(s) and date on one line: "Your Name · December 4, 2026"
+$if(by-author)$
+<p class="odx-byline">$for(by-author)$$it.name.literal$$sep$ · $endfor$$if(date)$ · $date$$endif$</p>
+$elseif(date)$
+<p class="odx-byline">$date$</p>
+$endif$
+</header>
+
+$-- The summary box (the front matter's `abstract`), after the header so Quarto's header styles don't apply to it
+$if(abstract)$
+<div class="odx-summary">
+<div class="odx-summary-title">$if(abstract-title)$$abstract-title$$else$Summary$endif$</div>
+$abstract$
+</div>
+$endif$

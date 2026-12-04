@@ -1,0 +1,175 @@
+---
+title: "ODX Report Template"
+subtitle: "Use this as a starting point for producing nice, ODX branded client reports"
+prepared-for: "Example Partner Organization"  # shown top right of the title block, delete the line to hide it
+confidential: "Confidential"  # this text gets shown in the title block and the PDF's page headers, delete the line to hide it
+author:
+  - name: Your Name # You can add more than one author by adding another line below this one.
+date: last-modified  # the .qmd's last-saved date; use a fixed date (e.g. 2026-12-15) for a final version
+date-format: "MMMM D, YYYY"
+abstract: |
+  This is a template for using Quarto to generate nice, brand-friendly PDF and HTML reports. The headings and placeholder text will hopefully be a nice starting point,
+  and the comments in the `.qmd` also explain the code in more detail.
+
+  You can render the report with `quarto render`, followed by this `.qmd`'s file name (defaults to both HTML and PDF formats), or use `quarto preview` the same way to see changes in real time as you write.
+  The front matter at the top of the `.qmd` fills in the title block: see Quarto's
+  [front matter docs](https://quarto.org/docs/authoring/front-matter.html) for more info.
+abstract-title: "Summary"
+format:
+  odx-typst: default  # By default, this renders as a PDF...
+  odx-html: default   # ...and as one self-contained .html file. Same branding for both. Delete either to skip it
+jupyter: python3  # runs the code with Python. For R, delete this line and use {r} chunks instead
+---
+
+```{python}
+#| label: setup
+import pandas as pd
+from great_tables import GT
+from IPython.display import Markdown
+
+# Optional: the template's Python helpers, for great_tables tables and matplotlib charts styled in our brand. 
+# Everything else (layout, fonts, plain tables) works in any language without them, so you can drop this if you don't need it.
+from _extensions.odx.odx_style import COLORS, odx_table, use_odx_matplotlib
+
+use_odx_matplotlib()
+
+# Some made-up example data. In a real report, you would read in the data your analysis needs instead,
+# e.g. rates = pd.read_csv("data/my-data.csv") or downloading it from the db.
+total_people = 1000
+
+rates = pd.DataFrame({
+    "Measure":        ["New charge", "Jail booking", "DOC sentence", "Any of these"],
+    "Within 1 year":  [0.08, 0.12, 0.03, 0.13],
+    "Within 2 years": [0.17, 0.23, 0.06, 0.23],
+    "Within 3 years": [0.25, 0.28, 0.12, 0.32],
+}).set_index("Measure")
+```
+
+# Background
+
+The basic idea of Quarto is that it lets us put our code and our writeup in the same document, so we can re-run the same report with new data very easily. 
+If you look inside this `.qmd`, you'll see a code chunk setting up some test data above this section. Getting the data is probably going to be the first step in one of these reports.
+
+We'll probably want to start the writeup (formatted via Markdown, with some special Quarto features too) with an introduction, explaining who the report is for, what question it answers, etc.
+For example, this template shows a phony recidivism analysis with numbers I made up. In my fake data, **`{python} f"{total_people:,}"`** fake people were included in the analysis.
+
+**Quarto Tip:** the **`{python} f"{total_people:,}"`** above is calculated when the report renders, from `` `{{python}} f"{total_people:,}"` ``
+in the `.qmd`. This is one of the great things about Quarto --- you can use these [inline expressions](https://quarto.org/docs/computations/inline-code.html) to fold calculated values
+into the text, and they'll update themselves when things change.
+
+{{< pagebreak >}}
+
+# Methodology
+
+Explain the methods, tools, etc. used. You can put the more technical details in a callout or the appendix at the end.
+
+**Quarto Tip:** I moved this section down onto a new page on the PDF version of the output using `{{{< pagebreak >}}}` (the HTML version just ignores it). 
+See [page breaks](https://quarto.org/docs/authoring/markdown-basics.html#page-breaks).
+Add these last to help adjust the pagination to look perfect!
+
+::: {.callout-note}
+## Callouts
+
+You can add callouts like this one with `:::`. They come in five
+[types](https://quarto.org/docs/authoring/callouts.html): `callout-note`, `-tip`, `-important`, `-warning` and `-caution`. 
+A `##` heading on the first line inside becomes its title.
+:::
+
+# Results
+
+@tbl-rates shows the share of people with each kind of fake recidivism event in the 1, 2 and 3 years after the fake program whose fake recidivism rate is being fake analyzed here.
+
+```{python}
+#| label: tbl-rates
+#| tbl-cap: "Share of people with each kind of recidivism event"
+odx_table(  # Use this function to style the table for our brand. Make sure it's imported at the top if you do!
+    GT(rates.reset_index(), rowname_col="Measure")  # rowname_col: the column of row labels
+    .fmt_percent(columns=list(rates.columns), decimals=0)
+    # Set widths that add up to 100%: in the PDF, tables otherwise size their columns unevenly
+    .cols_width(cases={"Measure": "34%", "Within 1 year": "22%", "Within 2 years": "22%", "Within 3 years": "22%"})
+)
+```
+
+**Quarto Tip:** a chunk labeled `tbl-` (here `#| label: tbl-rates`) becomes a numbered table, with `#| tbl-cap:` as its caption.
+Writing `@tbl-rates` in the text turns into the "Table 1" link above. Figures work the same way with `fig-`. See
+[cross-references](https://quarto.org/docs/authoring/cross-references.html). This is really nice because it saves you
+from having to manually re-number things if the order changes.
+
+This table is also made with [great_tables](https://posit-dev.github.io/great-tables/user-guide/introduction.html) (see its
+guide to [formatting values](https://posit-dev.github.io/great-tables/user-guide/formatting-values.html)) and styled
+with `odx_table()`. It should look the same in the PDF and the HTML.
+
+## Visualizations
+
+@fig-rates below shows the fake recidivism rates over time, to give you an idea of how graphs look in these reports. 
+
+Again, using the inline calculated values helps when writing up the results: 
+for example, the "Any of these" group rises from `{python} f"{rates.loc['Any of these', 'Within 1 year']:.0%}"` within a year to `{python} f"{rates.loc['Any of these', 'Within 3 years']:.0%}"` within three. If you check the code in this `.qmd`, you'll see that I didn't actually have to write those numbers in because I just had Python return the values. Nice!
+
+```{python}
+#| label: fig-rates
+#| fig-cap: "Share of people with each kind of event, by time since the program"
+# matplotlib keeps things simple and is what the ODX style is built for. If charts get more complex (e.g. lots of facets), 
+# I'm thinking we can use plotnine (https://plotnine.org) as a potential alternative. It's more like my preferred R charting library, ggplot2, but built on matplotlib. 
+# Plotly (https://plotly.com/) is also a good tool for adding interactive stuff in HTML reports. 
+# But those would need their own ODX themes to look nice.
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+
+# Uses our main pink color for the main thing the chart is about, and the other brand colors for the rest
+colors = {"New charge": COLORS["plum"], "Jail booking": COLORS["blue"],
+          "DOC sentence": COLORS["green"], "Any of these": COLORS["pink"]}
+
+fig, ax = plt.subplots()
+for measure, values in rates.iterrows():  # one line per row
+    ax.plot(values.index, values, marker="o", label=measure, color=colors[measure],
+            linewidth=3 if measure == "Any of these" else 1.5)
+ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))  # 0.08 -> 8%
+ax.set_ylim(0, None)
+ax.legend()
+plt.show()
+```
+
+**Quarto Tip:** I went with `matplotlib` here since it's the most widely used Python plotting library. 
+The `use_odx_matplotlib()` call in the setup chunk styles every matplotlib chart with the brand's colors and font for you. 
+Use pink (our accent color) for the one series the chart is about, and the other brand colors for the rest (`COLORS` has them all by name). 
+You can change a chart's size with `#| fig-width:` and `#| fig-height:` (in inches), and anything else with matplotlib's own
+[settings](https://matplotlib.org/stable/users/explain/customizing.html).
+
+## Plain markdown tables
+
+```{python}
+#| label: tbl-plain
+#| tbl-cap: "The same rates as a plain table"
+Markdown(rates.to_markdown(floatfmt=".0%"))  # floatfmt: show 0.08 as 8%
+```
+
+You also don't have to use the fancier `great_tables` if you don't want to. For example, @tbl-plain is a plain markdown table, made with pandas'
+[`to_markdown()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_markdown.html) and passed through
+`Markdown()`. It picks up the brand's table style without any helpers, and the same goes for markdown tables from any
+language. It doesn't have the nicer `great_tables` styling, but it still looks okay if you ask me. Use it for quick tables, and switch to `great_tables` when you need more control.
+
+{{< pagebreak >}}
+
+# Limitations
+
+This section should cover:
+
+- What the data covers,
+- What methodological limitations are involved, and
+- Any other caveats the client needs to know.
+
+Side note: you can add an actual image (like a screenshot) with `![Caption](path/to/image.png)`, like @fig-screenshot below. 
+The `{#fig-screenshot}` after it makes it a numbered figure you can
+reference, like the chart above. The `width=90%` sets its size on the page, and `.odx-border` adds a thin pink border
+(leave it off for no border; for a chart, add `#| classes: odx-border` to its chunk instead). Keep those images in the
+`images/` folder. See [figures](https://quarto.org/docs/authoring/figures.html) for more options / details.
+
+![Here's a random OSCN case, censored for privacy reasons](images/example-screenshot.png){#fig-screenshot .odx-border width=90%}
+
+# Appendix {.appendix}
+
+Technical detail, definitions, and anything else a reviewer might want to check.
+
+The `{.appendix}` after the heading moves this section to the end of the HTML version, below a divider (see
+[appendices](https://quarto.org/docs/authoring/appendices.html)). In the PDF version it's an ordinary last section.

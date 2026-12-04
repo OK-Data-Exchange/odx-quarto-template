@@ -1,5 +1,7 @@
 # odx-quarto-template
 
+![The example report, rendered to HTML](.github/screenshot.png)
+
 This is a branded Quarto template for Oklahoma Data Exchange reports. One `.qmd` renders to both:
 
 - **PDF** (via Typst): probably the preferred deliverable for most clients.

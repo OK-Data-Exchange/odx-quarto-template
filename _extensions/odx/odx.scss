@@ -153,10 +153,12 @@ img.odx-border {
   border: 2px solid $brand-pink;
 }
 
-// The footer at the bottom (include-after-body in _extension.yml): the org name and website, styled like the PDF's footer
+// The footer at the bottom (include-after-body in _extension.yml): the org name and website, styled like the PDF's footer.
+// It sits below Quarto's page layout and spans the whole window, so it's centered rather than lined up with the text
 .odx-footer {
   margin-top: 3rem;
-  padding: 0.75rem 0 2rem;
+  padding: 0.75rem 1rem 2rem;
+  text-align: center;
   border-top: 1px solid $brand-pinkgray;
   color: $text-muted;
   font-family: $font-family-monospace;  // the brand's support font

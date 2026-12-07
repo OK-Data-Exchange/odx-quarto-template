@@ -76,6 +76,8 @@
   )
   show table.cell.where(y: 0): set text(fill: white, weight: "semibold")
   show table: set text(size: 0.9em)
+  // Make sure tables are centered (only applies to tables narrower than the page, cells keep their own alignment)
+  show table: it => align(center, it)
 
   // Captions
   show figure.caption: set text(size: 0.9em, fill: muted)

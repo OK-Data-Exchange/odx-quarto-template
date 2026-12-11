@@ -18,9 +18,14 @@ $table-striped-order: even !default;  // stripe the 2nd, 4th, ... rows, like gre
   gap: 1rem;
 }
 
+// Every logo is fit inside the same box, so wide and tall logos both come out a good size. (A fixed box with object-fit,
+// rather than max-width/max-height, because the SVGs have no size of their own to shrink from.)
 .odx-logo img {
-  height: 64px;
-  width: auto;
+  display: block;
+  width: 190px;
+  height: 84px;
+  object-fit: contain;
+  object-position: left bottom;
 }
 
 .odx-title-aside {
@@ -73,7 +78,7 @@ $table-striped-order: even !default;  // stripe the 2nd, 4th, ... rows, like gre
   font-size: 0.9rem;
 }
 
-// The summary box (the front matter's `abstract`)
+// The summary box (a `.odx-summary` div, see odx.lua)
 .odx-summary {
   margin-bottom: 2rem;
   padding: 1rem 1.25rem;

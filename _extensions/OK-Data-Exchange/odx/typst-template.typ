@@ -5,8 +5,6 @@
   subtitle: none,
   authors: none,
   date: none,
-  abstract: none,
-  abstract-title: none,
   prepared-for: none,
   confidential: none,
   logo: none,
@@ -117,7 +115,13 @@
     #grid(
       columns: (1fr, auto),
       align: (left + horizon, right + horizon),
-      [#if logo != none { image(logo, height: 0.7in) }],
+      [#if logo != none {
+        // Fit the logo inside a 2in x 0.9in box (the same as the HTML's), so wide and tall logos both come out a good size
+        context {
+          let natural = measure(image(logo))
+          image(logo, width: natural.width * calc.min(2in / natural.width, 0.9in / natural.height))
+        }
+      }],
       [
         #set text(size: 0.9em, fill: muted)
         #if confidential != none {
@@ -151,21 +155,6 @@
       parts.join(h(0.5em) + [·] + h(0.5em))
     }
   ]
-
-  // Summary box (the `abstract` in the front matter)
-  if abstract != none {
-    block(
-      width: 100%,
-      fill: pinkgray.lighten(55%),
-      stroke: (left: 3pt + pink),
-      inset: (x: 12pt, y: 10pt),
-      below: 1.6em,
-    )[
-      #if abstract-title != none { text(weight: "semibold", fill: plum)[#abstract-title] }
-      #parbreak()
-      #abstract
-    ]
-  }
 
   if toc {
     show outline.entry.where(level: 1): set text(weight: "semibold", fill: plum)

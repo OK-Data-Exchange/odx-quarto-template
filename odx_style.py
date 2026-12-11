@@ -10,6 +10,7 @@ Keep this file next to the report, and import it there:
 
     use_odx_matplotlib()                      # do this once, in the setup chunk, to apply to all charts
     odx_table(GT(df).tab_header("Title"))     # use this to create a great_tables style table
+    odx_table(GT(df), width=0.8)              # optional: set the table's width (default is to fit its content)
 """
 
 from pathlib import Path
@@ -40,15 +41,33 @@ def lighten(hex_color, amount):
 GRAY = lighten(COLORS["black"], 0.45)
 
 
-def odx_table(gt):
-    """Style a great_tables GT in the ODX brand: plum column labels, light stripes, no heavy borders."""
+def odx_table(gt, width=None, col_widths=None):
+    """Style a great_tables GT in the ODX brand: plum column labels, light stripes, no heavy borders.
+
+    width: how wide the table is, the same in the PDF and the HTML. Leave it out to fit the table to its content,
+        or give a share of the page width: 1 for full width, 0.8 for 80%, etc.
+    col_widths: optional relative column widths as a dict, e.g. {"measure": 3, "year_1": 1, "year_2": 1}. They're scaled
+        to add up to `width` (full width if `width` is left out). Without them, a table with a `width` gets wider
+        columns for longer text.
+    """
+    if width is None and col_widths:
+        width = 1
+    # The HTML sizes tables by `table_width` and the PDF by the column widths, so both get set from the one `width`
+    gt = gt.tab_options(table_width="auto" if width is None else f"{width * 100:g}%")
+    if width is not None:
+        if not col_widths:
+            # Sized by the longest text in each column (great_tables has no public way to list the columns, hence the `_`s)
+            shown = [col for col in gt._boxhead if col.visible]
+            col_widths = {col.var: max([len(str(col.column_label))] + [len(str(v)) for v in gt._tbl_data[col.var]])
+                          for col in shown}
+        total = sum(col_widths.values())
+        gt = gt.cols_width({col: f"{width * weight / total:.2%}" for col, weight in col_widths.items()})
     return (
         gt.opt_table_font(font=FONTS)
         .opt_row_striping()
         .tab_options(
             table_font_color=COLORS["black"],
             table_font_size="14px",
-            table_width="100%",  # full width in the HTML too (the PDF already is)
             table_border_top_style="hidden",
             table_border_bottom_color=COLORS["plum"],
             heading_align="left",

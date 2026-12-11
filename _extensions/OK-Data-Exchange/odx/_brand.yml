@@ -1,7 +1,6 @@
 # Oklahoma Data Exchange brand (https://posit-dev.github.io/brand-yml/)
 #
-# Colors and fonts follow ODX's Visual Identity Guidelines. The logo is the full-color horizontal lockup SVG from the
-# official logo package (Screen/Horizontal Lockup/svg).
+# Colors and fonts follow ODX's Visual Identity Guidelines. The logos come from the official logo package.
 
 meta:
   name:
@@ -11,12 +10,39 @@ meta:
     home: https://www.okdataexchange.org/
 
 logo:
+  # Every logo in logos/, by name. A report picks one in its front matter with `odx-logo: <name>` (see odx.lua), and
+  # only the picked file ends up in the rendered report. The `*-pink-white` and `*-white` ones are for dark backgrounds,
+  # so they won't show up on the white pages here.
   images:
-    horizontal:
-      path: logos/odx-horizontal.svg
-      alt: Oklahoma Data Exchange logo
-  medium: horizontal
-  large: horizontal
+    # Tree, ODX and the full name side by side (default). PNG only, 301px wide
+    horizontal-color: logos/horizontal-color.png
+    # same, pink and white (for dark backgrounds)
+    horizontal-pink-white: logos/horizontal-pink-white.png
+    # Tree, ODX and the full name stacked. PNG only
+    vertical-color: logos/vertical-color.png
+    # same, pink and white (for dark backgrounds)
+    vertical-pink-white: logos/vertical-pink-white.png
+    # Tree and "OK DATA EXCHANGE" side by side (vector)
+    horizontal-compact-color: logos/horizontal-compact-color.svg
+    horizontal-compact-black: logos/horizontal-compact-black.svg
+    horizontal-compact-white: logos/horizontal-compact-white.svg
+    horizontal-compact-pink-white: logos/horizontal-compact-pink-white.svg
+    # Tree and "OK DATA EXCHANGE" stacked (vector)
+    vertical-compact-color: logos/vertical-compact-color.svg
+    vertical-compact-black: logos/vertical-compact-black.svg
+    vertical-compact-white: logos/vertical-compact-white.svg
+    vertical-compact-pink-white: logos/vertical-compact-pink-white.svg
+    # Tree and "ODX" only. PNG only
+    horizontal-acronym-color: logos/horizontal-acronym-color.png
+    horizontal-acronym-pink-white: logos/horizontal-acronym-pink-white.png
+    vertical-acronym-color: logos/vertical-acronym-color.png
+    vertical-acronym-pink-white: logos/vertical-acronym-pink-white.png
+    # Just the data tree (vector)
+    mark-pink: logos/mark-pink.svg
+    mark-black: logos/mark-black.svg
+    mark-white: logos/mark-white.svg
+  medium: horizontal-color
+  large: horizontal-color
 
 # The brand colors get defined here and only here: the HTML, the PDF and the Python helpers (odx_style.py) all read them from here.
 color:

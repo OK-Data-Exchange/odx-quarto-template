@@ -3,18 +3,11 @@ title: "ODX Report Template"
 subtitle: "Use this as a starting point for producing nice, ODX branded client reports"
 prepared-for: "Example Partner Organization"  # shown top right of the title block, delete the line to hide it
 confidential: "Confidential"  # this text gets shown in the title block and the PDF's page headers, delete the line to hide it
+# odx-logo: vertical-color  # optional: pick another bundled logo (names in the README), or put 'false' here to hide the logo entirely
 author:
   - name: Your Name # You can add more than one author by adding another line below this one.
 date: last-modified  # the .qmd's last-saved date; use a fixed date (e.g. 2026-12-15) for a final version
 date-format: "MMMM D, YYYY"
-abstract: |
-  This is a template for using Quarto to generate nice, brand-friendly PDF and HTML reports. The headings and placeholder text will hopefully be a nice starting point,
-  and the comments in the `.qmd` also explain the code in more detail.
-
-  You can render the report with `quarto render`, followed by this `.qmd`'s file name (defaults to both HTML and PDF formats), or use `quarto preview` the same way to see changes in real time as you write.
-  The front matter at the top of the `.qmd` fills in the title block: see Quarto's
-  [front matter docs](https://quarto.org/docs/authoring/front-matter.html) for more info.
-abstract-title: "Summary"
 format:
   odx-typst: default  # By default, this renders as a PDF...
   odx-html: default   # ...and as one self-contained .html file. Same branding for both. Delete either to skip it
@@ -24,12 +17,11 @@ jupyter: python3  # runs the code with Python. For R, delete this line and use {
 ```{python}
 #| label: setup
 import pandas as pd
-from great_tables import GT
 from IPython.display import Markdown
 
-# Optional: the template's Python helpers, for great_tables tables and matplotlib charts styled in our brand. 
+# Optional: the template's Python helpers, for matplotlib charts (and great_tables tables, further down) styled in our brand. 
 # Everything else (layout, fonts, plain tables) works in any language without them, so you can drop this if you don't need it.
-from odx_style import COLORS, odx_table, use_odx_matplotlib
+from odx_style import COLORS, use_odx_matplotlib
 
 use_odx_matplotlib()
 
@@ -44,6 +36,20 @@ rates = pd.DataFrame({
     "Within 3 years": [0.25, 0.28, 0.12, 0.32],
 }).set_index("Measure")
 ```
+
+::: {.odx-summary title="Summary"}
+This is a template for using Quarto to generate nice, brand-friendly PDF and HTML reports.
+The front matter at the top of the `.qmd` fills in the title block: see Quarto's
+[front matter docs](https://quarto.org/docs/authoring/front-matter.html) for more info.
+
+This summary box is a `.odx-summary` div instead of the front matter's `abstract:`, so it can use calculated values, like the **`{python} f"{total_people:,}"`** fake people
+in this analysis, or a table made by code (this one is the "Any of these" row, pulled from the data):
+
+```{python}
+#| label: summary-table
+Markdown(rates.loc[["Any of these"], ["Within 1 year", "Within 3 years"]].to_markdown(floatfmt=".0%"))
+```
+:::
 
 # Background
 
@@ -82,12 +88,7 @@ A `##` heading on the first line inside becomes its title.
 ```{python}
 #| label: tbl-rates
 #| tbl-cap: "Share of people with each kind of recidivism event"
-odx_table(  # Use this function to style the table for our brand. Make sure it's imported at the top if you do!
-    GT(rates.reset_index(), rowname_col="Measure")  # rowname_col: the column of row labels
-    .fmt_percent(columns=list(rates.columns), decimals=0)
-    # Set widths that add up to 100%: in the PDF, tables otherwise size their columns unevenly
-    .cols_width(cases={"Measure": "34%", "Within 1 year": "22%", "Within 2 years": "22%", "Within 3 years": "22%"})
-)
+Markdown(rates.to_markdown(floatfmt=".0%"))  # floatfmt: show 0.08 as 8%
 ```
 
 **Quarto Tip:** a chunk labeled `tbl-` (here `#| label: tbl-rates`) becomes a numbered table, with `#| tbl-cap:` as its caption.
@@ -95,9 +96,11 @@ Writing `@tbl-rates` in the text turns into the "Table 1" link above. Figures wo
 [cross-references](https://quarto.org/docs/authoring/cross-references.html). This is really nice because it saves you
 from having to manually re-number things if the order changes.
 
-This table is also made with [great_tables](https://posit-dev.github.io/great-tables/user-guide/introduction.html) (see its
-guide to [formatting values](https://posit-dev.github.io/great-tables/user-guide/formatting-values.html)) and styled
-with `odx_table()`. It should look the same in the PDF and the HTML.
+This is a plain markdown table, made with pandas'
+[`to_markdown()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_markdown.html) and passed through
+`Markdown()`. It picks up the brand's table style without any helpers, and the same goes for markdown tables from any
+language (or ones typed straight into the `.qmd`). It's the simplest way to make a table, and it's usually enough. 
+If you need more control, see [the `great_tables` section below](#more-control-great_tables).
 
 ## Visualizations
 
@@ -136,18 +139,28 @@ Use pink (our accent color) for the one series the chart is about, and the other
 You can change a chart's size with `#| fig-width:` and `#| fig-height:` (in inches), and anything else with matplotlib's own
 [settings](https://matplotlib.org/stable/users/explain/customizing.html).
 
-## Plain markdown tables
+## More control: `great_tables` {#more-control-great_tables}
 
 ```{python}
-#| label: tbl-plain
-#| tbl-cap: "The same rates as a plain table"
-Markdown(rates.to_markdown(floatfmt=".0%"))  # floatfmt: show 0.08 as 8%
+#| label: tbl-gt
+#| tbl-cap: "The same rates as a great_tables table"
+from great_tables import GT
+from odx_style import odx_table
+
+odx_table(  # Use this function to style the table for our brand
+    GT(rates.reset_index(), rowname_col="Measure")  # rowname_col: the column of row labels
+    .fmt_percent(columns=list(rates.columns), decimals=0),
+    # Optional: tables fit their content by default. width=0.8 makes this one 80% of the page wide (1 is full width), the same in the PDF and HTML.
+    # col_widths sets the columns' relative sizes (any numbers). Leave it out to size them by their text
+    width=0.8,
+    col_widths={"Measure": 3, "Within 1 year": 2, "Within 2 years": 2, "Within 3 years": 2},
+)
 ```
 
-You also don't have to use the fancier `great_tables` if you don't want to. For example, @tbl-plain is a plain markdown table, made with pandas'
-[`to_markdown()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_markdown.html) and passed through
-`Markdown()`. It picks up the brand's table style without any helpers, and the same goes for markdown tables from any
-language. It doesn't have the nicer `great_tables` styling, but it still looks okay if you ask me. Use it for quick tables, and switch to `great_tables` when you need more control.
+@tbl-gt is the same table made with [great_tables](https://posit-dev.github.io/great-tables/user-guide/introduction.html)
+and styled with `odx_table()`. It's worth it when a table needs things plain markdown can't do, like 
+[formatting values](https://posit-dev.github.io/great-tables/user-guide/formatting-values.html) per column, column spanners, footnotes or 
+source notes, or setting its width. It should look the same in the PDF and the HTML.
 
 {{< pagebreak >}}
 

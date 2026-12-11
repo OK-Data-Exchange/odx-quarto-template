@@ -28,11 +28,3 @@ $elseif(date)$
 <p class="odx-byline">$date$</p>
 $endif$
 </header>
-
-$-- The summary box (the front matter's `abstract`), after the header so Quarto's header styles don't apply to it
-$if(abstract)$
-<div class="odx-summary">
-<div class="odx-summary-title">$if(abstract-title)$$abstract-title$$else$Summary$endif$</div>
-$abstract$
-</div>
-$endif$

@@ -1,6 +1,6 @@
 title: ODX Report
 author: Oklahoma Data Exchange
-version: 0.1.0
+version: 0.2.0
 quarto-required: ">=1.8.0"
 # The brand (_brand.yml) is applied by the report's _quarto.yml
 contributes:

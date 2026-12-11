@@ -17,10 +17,6 @@ $endif$
 $if(date)$
   date: [$date$],
 $endif$
-$if(abstract)$
-  abstract: [$abstract$],
-  abstract-title: [$if(abstract-title)$$abstract-title$$else$Summary$endif$],
-$endif$
 $if(prepared-for)$
   prepared-for: [$prepared-for$],
 $endif$
